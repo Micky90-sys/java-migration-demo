@@ -1,0 +1,23 @@
+---
+# Custom composite OpenRewrite recipe for this migration.
+# It bundles the standard Spring Boot 3.3 upgrade (which includes the
+# javax -> jakarta namespace migration and the Java 17 baseline) with the
+# Java 21 upgrade, so one command performs the mechanical ~80% of the work:
+#
+#   cd before
+#   mvn rewrite:run -Drewrite.activeRecipes=com.example.migration.MigrateOrdersApp
+#
+# The plugin and recipe dependencies are declared in after/pom.xml as the
+# reference configuration; for the run against before/, add the same
+# rewrite-maven-plugin block to before/pom.xml (or use the Maven CLI plugin
+# coordinates). The remaining ~20% (records, ProblemDetail, virtual threads,
+# java.time) is manual modernisation - see MIGRATION.md.
+type: specs.openrewrite.org/v1beta/recipe
+name: com.example.migration.MigrateOrdersApp
+displayName: Migrate orders app to Spring Boot 3.3 and Java 21
+description: >-
+  Upgrades Spring Boot 2.7 to 3.3, migrates javax.* to jakarta.*, and raises
+  the Java version to 21 for the orders demo application.
+recipeList:
+  - org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_3
+  - org.openrewrite.java.migrate.UpgradeToJava21
