@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  before:
+    name: before — Java 8 / Spring Boot 2.7
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "8"
+      - name: Build and test the legacy project
+        working-directory: before
+        run: mvn -B verify
+  after:
+    name: after — Java 21 / Spring Boot 3.3
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build and test the migrated project
+        working-directory: after
+        run: mvn -B verify
