@@ -1,5 +1,7 @@
 # Legacy Java Migration — Spring Boot 2.7 / Java 8 → Spring Boot 3.3 / Java 21
 
+[![CI](https://github.com/Micky90-sys/java-migration-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/Micky90-sys/java-migration-demo/actions/workflows/ci.yml)
+
 A working, end-to-end demonstration of a legacy Spring Boot migration: the
 same orders/inventory REST API implemented twice — once as a typical
 Java 8 / Spring Boot 2.7 application, once migrated to Java 21 /
