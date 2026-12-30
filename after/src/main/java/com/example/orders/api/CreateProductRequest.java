@@ -1,11 +1,11 @@
 package com.example.orders.api;
 
+import java.math.BigDecimal;
+
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-
-import java.math.BigDecimal;
 
 /** Modern DTO: jakarta.validation + record (no boilerplate getters/setters). */
 public record CreateProductRequest(

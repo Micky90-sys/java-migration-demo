@@ -1,5 +1,7 @@
 package com.example.orders.api;
 
+import java.util.stream.Collectors;
+
 import com.example.orders.service.InsufficientStockException;
 import com.example.orders.service.ProductNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -7,8 +9,6 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-
-import java.util.stream.Collectors;
 
 /**
  * Modern error format: RFC 9457 ProblemDetail, built into Spring Framework 6 /

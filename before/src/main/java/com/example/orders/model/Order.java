@@ -21,7 +21,8 @@ public class Order {
     public Order() {
     }
 
-    public Order(Long id, Long productId, int quantity, BigDecimal totalPrice, String status, Date createdAt) {
+    public Order(Long id, Long productId, int quantity, BigDecimal totalPrice,
+            String status, Date createdAt) {
         this.id = id;
         this.productId = productId;
         this.quantity = quantity;

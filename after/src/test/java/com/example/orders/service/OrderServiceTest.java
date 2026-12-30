@@ -1,5 +1,10 @@
 package com.example.orders.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.math.BigDecimal;
+
 import com.example.orders.api.CreateOrderRequest;
 import com.example.orders.api.CreateProductRequest;
 import com.example.orders.domain.Order;
@@ -7,11 +12,6 @@ import com.example.orders.repository.OrderRepository;
 import com.example.orders.repository.ProductRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.math.BigDecimal;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class OrderServiceTest {
 

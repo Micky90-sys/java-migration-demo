@@ -1,10 +1,10 @@
 package com.example.orders.dto;
 
+import java.math.BigDecimal;
 import javax.validation.constraints.DecimalMin;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
-import java.math.BigDecimal;
 
 /** Legacy DTO: javax.validation annotations, mutable POJO. */
 public class CreateProductRequest {

@@ -1,9 +1,9 @@
 package com.example.orders.api;
 
-import com.example.orders.domain.Product;
-
 import java.math.BigDecimal;
 import java.time.Instant;
+
+import com.example.orders.domain.Product;
 
 public record ProductResponse(Long id,
                               String sku,

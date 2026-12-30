@@ -19,7 +19,8 @@ public final class Product {
     private final BigDecimal unitPrice;
     private final Instant createdAt;
 
-    public Product(Long id, String sku, String name, int quantityOnHand, BigDecimal unitPrice, Instant createdAt) {
+    public Product(Long id, String sku, String name, int quantityOnHand,
+            BigDecimal unitPrice, Instant createdAt) {
         this.id = id;
         this.sku = Objects.requireNonNull(sku, "sku");
         this.name = Objects.requireNonNull(name, "name");

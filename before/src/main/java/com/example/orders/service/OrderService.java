@@ -1,5 +1,10 @@
 package com.example.orders.service;
 
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+import java.util.Optional;
+
 import com.example.orders.dto.CreateOrderRequest;
 import com.example.orders.dto.CreateProductRequest;
 import com.example.orders.model.Order;
@@ -7,11 +12,6 @@ import com.example.orders.model.Product;
 import com.example.orders.repository.OrderRepository;
 import com.example.orders.repository.ProductRepository;
 import org.springframework.stereotype.Service;
-
-import java.math.BigDecimal;
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
 
 @Service
 public class OrderService {

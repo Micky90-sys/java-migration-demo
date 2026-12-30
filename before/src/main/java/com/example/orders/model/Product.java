@@ -19,7 +19,8 @@ public class Product {
     public Product() {
     }
 
-    public Product(Long id, String sku, String name, int quantityOnHand, BigDecimal unitPrice, Date createdAt) {
+    public Product(Long id, String sku, String name, int quantityOnHand,
+            BigDecimal unitPrice, Date createdAt) {
         this.id = id;
         this.sku = sku;
         this.name = name;

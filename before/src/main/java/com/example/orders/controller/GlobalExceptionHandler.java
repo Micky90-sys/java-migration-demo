@@ -1,5 +1,10 @@
 package com.example.orders.controller;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+
 import com.example.orders.service.InsufficientStockException;
 import com.example.orders.service.ProductNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -9,29 +14,26 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
-
 /** Legacy error format: hand-built map, SimpleDateFormat timestamp. */
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(ProductNotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleNotFound(ProductNotFoundException ex) {
-        return new ResponseEntity<Map<String, Object>>(errorBody(HttpStatus.NOT_FOUND, ex.getMessage()),
-                HttpStatus.NOT_FOUND);
+        return new ResponseEntity<Map<String, Object>>(
+                errorBody(HttpStatus.NOT_FOUND, ex.getMessage()), HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(InsufficientStockException.class)
-    public ResponseEntity<Map<String, Object>> handleInsufficientStock(InsufficientStockException ex) {
-        return new ResponseEntity<Map<String, Object>>(errorBody(HttpStatus.CONFLICT, ex.getMessage()),
-                HttpStatus.CONFLICT);
+    public ResponseEntity<Map<String, Object>> handleInsufficientStock(
+            InsufficientStockException ex) {
+        return new ResponseEntity<Map<String, Object>>(
+                errorBody(HttpStatus.CONFLICT, ex.getMessage()), HttpStatus.CONFLICT);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex) {
+    public ResponseEntity<Map<String, Object>> handleValidation(
+            MethodArgumentNotValidException ex) {
         Map<String, Object> body = errorBody(HttpStatus.BAD_REQUEST, "Validation failed");
         Map<String, String> fieldErrors = new HashMap<String, String>();
         for (FieldError error : ex.getBindingResult().getFieldErrors()) {
